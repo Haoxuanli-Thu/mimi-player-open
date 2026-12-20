@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation android:name="app.mimi.player.ReleaseSmokeRunner" android:targetPackage="app.mimi.player" android:functionalTest="true" />
+</manifest>

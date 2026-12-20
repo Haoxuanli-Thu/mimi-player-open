@@ -1,0 +1,28 @@
+<!-- public-listening.js FD_ICON.list → fd.list -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.9 4.5H7.6A1.4 1.4 0 0 1 9 5.9V8.6A1.4 1.4 0 0 1 7.6 10H4.9A1.4 1.4 0 0 1 3.5 8.6V5.9A1.4 1.4 0 0 1 4.9 4.5Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.9 14H7.6A1.4 1.4 0 0 1 9 15.4V18.1A1.4 1.4 0 0 1 7.6 19.5H4.9A1.4 1.4 0 0 1 3.5 18.1V15.4A1.4 1.4 0 0 1 4.9 14Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.5 7.25h8M12.5 16.75h8" />
+</vector>

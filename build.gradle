@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '8.13.0' apply false
+    id 'com.android.test' version '8.13.0' apply false
+    id 'org.jetbrains.kotlin.android' version '2.2.10' apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10' apply false
+    id 'androidx.baselineprofile' version '1.4.1' apply false
+    id 'io.github.takahirom.roborazzi' version '1.50.0' apply false
+}
+
+def outputRoot = providers.environmentVariable('MIMI_BUILD_ROOT').orNull
+if (outputRoot) {
+    allprojects { module ->
+        def session = providers.environmentVariable('AO_SESSION_ID').getOrElse(rootDir.name)
+        module.layout.buildDirectory.set(new File(outputRoot, session + '/' + module.name))
+        module.tasks.withType(Test).configureEach { testTask ->
+            def testTemp = new File(outputRoot, "tmp/robolectric/${session}/${module.name}/${testTask.name}")
+            testTask.systemProperty 'java.io.tmpdir', testTemp.absolutePath
+            testTask.doFirst { testTemp.mkdirs() }
+        }
+    }
+}

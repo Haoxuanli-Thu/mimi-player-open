@@ -1,0 +1,20 @@
+MIMI 环境音素材
+
+自然雨声、隔窗雨声
+原始录音 Rain，由 ezwa 录制，已由作者释放至公有领域。
+PDSounds 录音 682 的公开存档：https://commons.wikimedia.org/wiki/File:Rain_(1).ogg
+截取、滤波、调整音量并处理循环接缝。隔窗版本另做低通处理。
+
+石滩海浪
+原始录音 Slow Waves, Stony Beach，由 Kinoton 录制（CC0 1.0）。
+https://freesound.org/people/Kinoton/sounds/635917/
+https://creativecommons.org/publicdomain/zero/1.0/
+使用作者页面的公开试听文件，截取、滤波、调整音量并处理循环接缝。
+
+电风扇
+原始录音 Electric Fan 02，由 unfa 录制（CC0 1.0）。
+https://freesound.org/people/unfa/sounds/170869/
+https://creativecommons.org/publicdomain/zero/1.0/
+使用作者页面的公开试听文件，截取、滤波、调整音量并处理循环接缝。
+
+环境音封面为 MIMI 原创插画，按项目 MIT 许可证提供。

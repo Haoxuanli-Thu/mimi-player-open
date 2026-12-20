@@ -1,0 +1,14 @@
+<!-- public-listening.js obiRail() → obi.barcode -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="34dp"
+    android:viewportWidth="18"
+    android:viewportHeight="34">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M2 1h14M2 4h14M2 7h14M2 9h14M2 13h14M2 17h14M2 18h14M2 22h14M2 26h14M2 30h14M2 32h14" />
+</vector>

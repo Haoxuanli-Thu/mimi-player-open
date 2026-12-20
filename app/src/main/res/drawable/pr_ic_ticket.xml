@@ -1,0 +1,14 @@
+<!-- public-listening.js ticketMatrix() → ticket.matrix -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M0 0h3v3H0z M4 0h3v3H4z M12 0h3v3h-3z M0 4h3v3H0z M8 4h3v3H8z M4 8h3v3H4z M12 8h3v3h-3z M0 12h3v3H0z M8 12h3v3H8z M12 12h3v3h-3z" />
+</vector>

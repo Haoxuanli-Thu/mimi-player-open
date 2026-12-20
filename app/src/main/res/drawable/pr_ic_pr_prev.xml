@@ -1,0 +1,11 @@
+<!-- hidden-space.js PR_ICON / prIcon() → prIcon.prev -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="nonZero"
+        android:pathData="M18 6l-9 6 9 6zM6 6h2v12H6z" />
+</vector>

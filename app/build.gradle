@@ -1,0 +1,147 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'androidx.baselineprofile'
+    id 'io.github.takahirom.roborazzi'
+}
+def measurementQa = providers.gradleProperty('mimiQaMeasurement').map { it.toBoolean() }.getOrElse(false)
+def qaInstrumentationAbi = providers.gradleProperty('mimiQaInstrumentationAbi').map { it.toBoolean() }.getOrElse(true)
+android {
+    namespace 'app.mimi.player'
+    compileSdk 36
+    // Font.Builder can map the bundled typefaces without inflating them at launch.
+    androidResources { noCompress += 'ttf' }
+    buildFeatures { buildConfig true; compose true }
+    testOptions { unitTests.includeAndroidResources = true }
+    testOptions.unitTests.all {
+        def sdkDirectory = providers.environmentVariable('MIMI_ROBOLECTRIC_SDK_DIR').orNull
+        if (sdkDirectory) {
+            systemProperty 'robolectric.offline', 'true'
+            systemProperty 'robolectric.dependency.dir', sdkDirectory
+        }
+    }
+    defaultConfig {
+        applicationId 'app.mimi.player.community'
+        minSdk 33
+        targetSdk 36
+        versionCode 126
+        versionName '3.1.27'
+        testInstrumentationRunner project.findProperty('instrumentedBuild') == 'releasecheck' ? 'app.mimi.player.ReleaseSmokeRunner' : 'androidx.test.runner.AndroidJUnitRunner'
+        testProguardFiles 'test-proguard-rules.pro'
+    }
+    def signingFile = rootProject.file(System.getenv('MIMI_SIGNING_PROPERTIES') ?: 'signing.properties')
+    if (signingFile.exists()) {
+        def keys = new Properties(); keys.load(new FileInputStream(signingFile))
+        signingConfigs { release { storeFile file(keys['storeFile']); storePassword keys['storePassword']; keyAlias keys['keyAlias']; keyPassword keys['keyPassword'] } }
+    }
+    buildTypes {
+        qa {
+            debuggable !measurementQa
+            minifyEnabled measurementQa
+            shrinkResources measurementQa
+            matchingFallbacks = [measurementQa ? 'release' : 'debug']
+            ndk { abiFilters 'x86_64' }
+            signingConfig measurementQa || !signingFile.exists() ? signingConfigs.debug : signingConfigs.release
+            if (measurementQa) {
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'src/qa/proguard-rules.pro'
+                if (qaInstrumentationAbi) {
+                    proguardFiles 'src/qa/instrumentation-abi.pro', 'src/qa/field-input-test.pro'
+                }
+            }
+        }
+        release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; ndk { abiFilters 'arm64-v8a' }; if (signingFile.exists()) signingConfig signingConfigs.release }
+        releasecheck { initWith release; matchingFallbacks = ['release']; proguardFiles 'releasecheck-rules.pro'; ndk { abiFilters.clear(); abiFilters 'x86_64' }; signingConfig signingFile.exists() ? signingConfigs.release : signingConfigs.debug }
+    }
+    testBuildType project.findProperty('instrumentedBuild') ?: 'qa'
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.08.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+    qaImplementation 'androidx.metrics:metrics-performance:1.0.0'
+    if (measurementQa) {
+        qaImplementation 'androidx.compose.runtime:runtime-tracing'
+        qaRuntimeOnly 'androidx.tracing:tracing-perfetto-binary:1.0.0'
+    }
+    baselineProfile project(':baselineprofile')
+    testImplementation 'org.robolectric:robolectric:4.15.1'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.50.0'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi-compose:1.50.0'
+    testImplementation platform('androidx.compose:compose-bom:2025.08.00')
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+    qaImplementation 'androidx.compose.ui:ui-test-manifest'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.media3:media3-common:1.9.4'
+    implementation 'androidx.media3:media3-session:1.9.4'
+    implementation 'androidx.activity:activity:1.10.1'
+    def mediaLibs = providers.environmentVariable('MIMI_MEDIA_LIBS').getOrElse('libs')
+    implementation files(new File(file(mediaLibs), 'libvlc-3.7.7-64bit.aar'),
+                         new File(file(mediaLibs), 'ffmpeg-kit-audio-8.1.9-vlc-cxx.aar'))
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.10'
+    implementation 'com.arthenica:smart-exception-java:0.2.1'
+    implementation 'net.lingala.zip4j:zip4j:2.11.6'
+    implementation 'com.github.albfernandez:juniversalchardet:2.5.2'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'com.google.errorprone:error_prone_annotations:2.15.0'
+}
+
+if (measurementQa) {
+    def baseline = layout.buildDirectory.file('intermediates/merged_art_profile/qa/mergeQaArtProfile/baseline-prof.txt')
+    def startup = layout.buildDirectory.file('intermediates/merged_startup_profile/qa/mergeQaStartupProfile/startup-prof.txt')
+    def verifyProfiles = tasks.register('verifyQaMeasurementProfiles') {
+        dependsOn 'mergeQaArtProfile', 'mergeQaStartupProfile'
+        inputs.files(baseline, startup)
+        doLast {
+            def baselineFile = baseline.get().asFile
+            def startupFile = startup.get().asFile
+            def appRules = baselineFile.isFile() ? baselineFile.readLines('UTF-8').count {
+                it.contains('Lapp/mimi/player/')
+            } : 0
+            def startupRules = startupFile.isFile() ? startupFile.readLines('UTF-8').count {
+                !it.isBlank() && !it.startsWith('#')
+            } : 0
+            logger.lifecycle("QA measurement profiles: ${appRules} app baseline rules; ${startupRules} startup rules")
+            if (appRules < 5000 || startupRules == 0) {
+                throw new GradleException('QA measurement requires at least 5000 app baseline rules and a startup profile.')
+            }
+        }
+    }
+    tasks.matching { it.name == 'minifyQaWithR8' }.configureEach {
+        dependsOn verifyProfiles
+    }
+}
+
+// Stage an already signed build. Unsigned release builds use Android's normal
+// signing flow first and are never copied under an installable release name.
+tasks.register('stageNativeRelease') {
+    dependsOn 'assembleRelease'
+    def output = layout.buildDirectory
+    def explicitStage = providers.environmentVariable('MIMI_STAGE_DIR')
+    def version = android.defaultConfig.versionName
+    doLast {
+        def apk = output.file('outputs/apk/release/app-release.apk').get().asFile
+        if (!apk.isFile() || !android.buildTypes.release.signingConfig) {
+            throw new GradleException('Configure MIMI_SIGNING_PROPERTIES to stage the signed release.')
+        }
+        def mediaDir = file(providers.environmentVariable('MIMI_MEDIA_LIBS').getOrElse('libs'))
+        providers.exec {
+            commandLine 'python', rootProject.file('tools/verify-release-media.py'), apk, '--libs', mediaDir
+        }.result.get().assertNormalExitValue()
+        def directory = explicitStage.present ? file(explicitStage.get()) : output.dir('staged').get().asFile
+        project.copy {
+            from apk
+            into directory
+            rename { "MIMI-Android-${version}.apk" }
+        }
+    }
+}

@@ -1,0 +1,4 @@
+<resources>
+    <!-- The starting window belongs to the public scope. The Activity applies the saved theme. -->
+    <bool name="mimi_light_system_icons_background">true</bool>
+</resources>

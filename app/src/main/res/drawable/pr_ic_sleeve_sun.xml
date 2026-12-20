@@ -1,0 +1,39 @@
+<!-- press-core.js sleevePrint('sun') → sleeve.sun -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#FFF7EEDC"
+        android:fillType="nonZero"
+        android:pathData="M0 0h100v100h-100Z" />
+    <path
+        android:fillColor="#FFF25A1C"
+        android:fillType="nonZero"
+        android:pathData="M69 40A19 19 0 1 1 31 40A19 19 0 1 1 69 40Z" />
+    <path
+        android:fillColor="#FFB8320A"
+        android:fillType="nonZero"
+        android:pathData="M6 60h88v2.8h-88Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="nonZero"
+        android:pathData="M6 65.4h88v2.55h-88Z" />
+    <path
+        android:fillColor="#FFB8320A"
+        android:fillType="nonZero"
+        android:pathData="M6 70.8h88v2.3h-88Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="nonZero"
+        android:pathData="M6 76.2h88v2.05h-88Z" />
+    <path
+        android:fillColor="#FFB8320A"
+        android:fillType="nonZero"
+        android:pathData="M6 81.6h88v1.8h-88Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="nonZero"
+        android:pathData="M6 87h88v1.55h-88Z" />
+</vector>

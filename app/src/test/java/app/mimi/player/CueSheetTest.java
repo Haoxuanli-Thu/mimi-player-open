@@ -1,0 +1,10 @@
+package app.mimi.player;
+import org.junit.Test;
+import java.nio.charset.*;
+import static org.junit.Assert.*;
+public class CueSheetTest {
+ @Test public void cueUses75FramesAndSeparateFileTimelines(){CueSheet s=CueSheet.parse("TITLE \"添い寝\"\nPERFORMER \"声優\"\nFILE \"disc one.flac\" WAVE\n TRACK 01 AUDIO\n TITLE \"導入\"\n INDEX 00 00:00:00\n INDEX 01 00:01:37\n TRACK 02 AUDIO\n INDEX 01 02:03:74\nFILE \"disc two.ape\" WAVE\n TRACK 03 AUDIO\n INDEX 01 00:00:00");assertEquals(3,s.tracks.size());assertEquals(1493,s.tracks.get(0).startMs);assertEquals(123987,s.tracks.get(0).endMs);assertEquals(-1,s.tracks.get(1).endMs);assertEquals(0,s.tracks.get(2).startMs);assertEquals("声優",s.tracks.get(1).performer);}
+ @Test public void cuePathsStayInsideGrantedTree(){assertEquals("audio/disc.flac",CueSheet.resolve("cue/disc.cue","../audio/disc.flac"));assertNull(CueSheet.resolve("disc.cue","../outside.wav"));assertNull(CueSheet.resolve("disc.cue","https://example.com/audio"));assertNull(CueSheet.resolve("disc.cue","C:\\audio.wav"));}
+ @Test public void invalidIndicesAreNotInvented(){CueSheet s=CueSheet.parse("FILE \"one.flac\" WAVE\nTRACK 01 AUDIO\nINDEX 00 00:01:00\nTRACK 02 AUDIO\nINDEX 01 00:61:00\nTRACK 03 AUDIO\nINDEX 01 00:01:99");assertEquals(0,s.tracks.size());}
+ @Test public void unicodeBomAndJapaneseFilesDecode(){String original="TITLE \"眠れない夜のための添い寝こいしちゃん\"\nFILE \"音声.flac\" WAVE\nTRACK 01 AUDIO\nINDEX 01 00:00:00\n";for(String encoding:new String[]{"UTF-8","UTF-16","UTF-16LE","UTF-16BE","windows-31j"}){byte[] bytes;if(encoding.equals("UTF-16LE")){byte[] body=original.getBytes(Charset.forName(encoding));bytes=new byte[body.length+2];bytes[0]=(byte)255;bytes[1]=(byte)254;System.arraycopy(body,0,bytes,2,body.length);}else if(encoding.equals("UTF-16BE")){byte[] body=original.getBytes(Charset.forName(encoding));bytes=new byte[body.length+2];bytes[0]=(byte)254;bytes[1]=(byte)255;System.arraycopy(body,0,bytes,2,body.length);}else bytes=original.getBytes(Charset.forName(encoding));assertEquals(encoding,original,TextCodec.decode(bytes));}}
+}

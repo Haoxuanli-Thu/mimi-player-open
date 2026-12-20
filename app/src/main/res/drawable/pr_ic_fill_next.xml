@@ -1,0 +1,11 @@
+<!-- public-listening.js PR_SVG / prFilled() → prFilled.next -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="nonZero"
+        android:pathData="M16 5h2.4v14H16zM5 5.4v13.2L14.6 12z" />
+</vector>

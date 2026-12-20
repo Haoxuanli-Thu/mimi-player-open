@@ -1,0 +1,60 @@
+{
+  "albums": [
+    {
+      "id": "mimi-ambient/rain",
+      "kind": "ambient",
+      "name": "雨声",
+      "cover": "ambient/rain.png",
+      "tracks": [
+        {
+          "id": "natural-rain",
+          "title": "自然雨声",
+          "uri": "ambient/natural-rain.opus",
+          "duration": 35500,
+          "format": "opus",
+          "size": 212091
+        },
+        {
+          "id": "window-rain",
+          "title": "隔窗雨声",
+          "uri": "ambient/window-rain.opus",
+          "duration": 35500,
+          "format": "opus",
+          "size": 213281
+        }
+      ]
+    },
+    {
+      "id": "mimi-ambient/shore",
+      "kind": "ambient",
+      "name": "海岸",
+      "cover": "ambient/shore.png",
+      "tracks": [
+        {
+          "id": "shore-waves",
+          "title": "石滩海浪",
+          "uri": "ambient/shore-waves.opus",
+          "duration": 54000,
+          "format": "opus",
+          "size": 484282
+        }
+      ]
+    },
+    {
+      "id": "mimi-ambient/room",
+      "kind": "ambient",
+      "name": "室内底噪",
+      "cover": "ambient/room.png",
+      "tracks": [
+        {
+          "id": "electric-fan",
+          "title": "电风扇",
+          "uri": "ambient/electric-fan.flac",
+          "duration": 42500,
+          "format": "flac",
+          "size": 1888912
+        }
+      ]
+    }
+  ]
+}

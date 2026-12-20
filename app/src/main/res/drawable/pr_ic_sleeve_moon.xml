@@ -1,0 +1,24 @@
+<!-- press-core.js sleevePrint('moon') → sleeve.moon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#FFF7EEDC"
+        android:fillType="nonZero"
+        android:pathData="M0 0h100v100h-100Z" />
+    <path
+        android:fillColor="#FFF25A1C"
+        android:fillType="nonZero"
+        android:pathData="M64 46A24 24 0 1 1 16 46A24 24 0 1 1 64 46Z" />
+    <path
+        android:fillColor="#FFB8320A"
+        android:fillAlpha="0.85"
+        android:fillType="nonZero"
+        android:pathData="M84 46A24 24 0 1 1 36 46A24 24 0 1 1 84 46Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="nonZero"
+        android:pathData="M10 82h80v2h-80Z" />
+</vector>
