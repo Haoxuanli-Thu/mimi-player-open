@@ -8,15 +8,9 @@
 
 MIMI is an audio player for Android. Flip through a 3D shelf and pull out today’s record. Turn your phone sideways and it becomes a little desk player. Even on a sunny day, you can have rain in your headphones.
 
-[Download the Android APK](https://github.com/Haoxuanli-Thu/mimi-player-open/releases/latest) · [PC library setup (Chinese)](desktop/README.md) · [Build from source](#build-from-source)
+[Download the Android APK](https://github.com/Haoxuanli-Thu/mimi-player-open/releases/latest) · [Theme gallery](#theme-gallery) · [PC library setup (Chinese)](desktop/README.md) · [Build from source](#build-from-source)
 
-![MIMI record shelf in landscape desk mode](docs/images/desk.webp)
-
-| 3D record shelf | Ambient player |
-| --- | --- |
-| <img src="docs/images/shelf.webp" width="280" alt="3D record shelf in portrait mode"> | <img src="docs/images/player.webp" width="280" alt="Rain sounds on the playback screen"> |
-
-*Captured on an Android emulator with a sample library.*
+![Summer Tide in landscape desk mode](docs/images/desk.webp)
 
 ## What’s inside?
 
@@ -24,6 +18,20 @@ MIMI is an audio player for Android. Flip through a 3D shelf and pull out today�
 - **A collection of your own.** Organize files by folder, search, save favorites, and pick up where you left off. Stream or download from the MIMI library service on your computer.
 - **A little weather.** Start with rain, rain heard through a window, pebble-beach waves, or an electric fan.
 - **That one part, on repeat.** Set an A–B loop, adjust playback speed, follow lyrics or subtitles, and let the sleep timer pause playback.
+
+## Theme gallery
+
+One album, *Seaside Radio*, in seven different settings. Select an image for a closer look.
+
+| Original Shelf | A Seat by the Shelf | Garden in a Box | Wooden Loop |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/images/theme-native.webp"><img src="docs/images/theme-native.webp" width="164" alt="Original 3D record shelf"></a> | <a href="docs/images/theme-table.webp"><img src="docs/images/theme-table.webp" width="164" alt="A Seat by the Shelf"></a> | <a href="docs/images/theme-garden.webp"><img src="docs/images/theme-garden.webp" width="164" alt="Garden in a Box"></a> | <a href="docs/images/theme-rail.webp"><img src="docs/images/theme-rail.webp" width="164" alt="Wooden Loop"></a> |
+
+| Wind Chime Walk | Pixel Depths | Summer Tide | Classic List |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/images/theme-wind.webp"><img src="docs/images/theme-wind.webp" width="164" alt="Wind Chime Walk"></a> | <a href="docs/images/theme-pixel.webp"><img src="docs/images/theme-pixel.webp" width="164" alt="Pixel Depths"></a> | <a href="docs/images/theme-tide.webp"><img src="docs/images/theme-tide.webp" width="164" alt="Summer Tide"></a> | <a href="docs/images/theme-classic.webp"><img src="docs/images/theme-classic.webp" width="164" alt="Soundtrack albums in the classic list"></a> |
+
+*Captured on an Android emulator with a sample library. See also the [rain playback screen](docs/images/player.webp).*
 
 ## Start listening
 

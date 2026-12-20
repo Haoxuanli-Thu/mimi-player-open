@@ -8,15 +8,9 @@
 
 MIMI 是一款 Android 音频播放器。滑过立体原声架，抽出今天想听的那张唱片。把手机横过来，它又成了桌上的小音响。窗外晴空万里，耳边照样可以下雨。
 
-[下载 Android APK](https://github.com/Haoxuanli-Thu/mimi-player-open/releases/latest) · [电脑资料库](desktop/README.md) · [从源码构建](#从源码构建)
+[下载 Android APK](https://github.com/Haoxuanli-Thu/mimi-player-open/releases/latest) · [场景图鉴](#场景图鉴) · [电脑资料库](desktop/README.md) · [从源码构建](#从源码构建)
 
-![横屏桌面模式下的 MIMI 原声架](docs/images/desk.webp)
-
-| 立体原声架 | 环境音播放 |
-| --- | --- |
-| <img src="docs/images/shelf.webp" width="280" alt="竖屏立体原声架"> | <img src="docs/images/player.webp" width="280" alt="雨声播放器和唱片封面"> |
-
-*截图来自 Android 模拟器，使用演示曲库。*
+![夏日潮汐的横屏桌面模式](docs/images/desk.webp)
 
 ## 有什么好玩的
 
@@ -24,6 +18,20 @@ MIMI 是一款 Android 音频播放器。滑过立体原声架，抽出今天想
 - **打理自己的曲库**。按文件夹整理音频，搜索、收藏、续播。电脑上的收藏也能通过 MIMI 资料库服务点播和下载。
 - **给耳边添点天气**。自然雨、隔窗雨、石滩海浪、电风扇，装好就能听。
 - **把最喜欢的一段多听一遍**。A–B 循环、倍速、歌词与字幕、定时暂停都在播放器里。
+
+## 场景图鉴
+
+同一张《海边电台》，换个地方听。点图可查看大图。
+
+| 素纸清音 | 架前一席 | 盒中庭院 | 回环木轨 |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/images/theme-native.webp"><img src="docs/images/theme-native.webp" width="164" alt="素纸清音立体原声架"></a> | <a href="docs/images/theme-table.webp"><img src="docs/images/theme-table.webp" width="164" alt="架前一席"></a> | <a href="docs/images/theme-garden.webp"><img src="docs/images/theme-garden.webp" width="164" alt="盒中庭院"></a> | <a href="docs/images/theme-rail.webp"><img src="docs/images/theme-rail.webp" width="164" alt="回环木轨"></a> |
+
+| 风铃回廊 | 像素深处 | 夏日潮汐 | 经典列表 |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/images/theme-wind.webp"><img src="docs/images/theme-wind.webp" width="164" alt="风铃回廊"></a> | <a href="docs/images/theme-pixel.webp"><img src="docs/images/theme-pixel.webp" width="164" alt="像素深处"></a> | <a href="docs/images/theme-tide.webp"><img src="docs/images/theme-tide.webp" width="164" alt="夏日潮汐"></a> | <a href="docs/images/theme-classic.webp"><img src="docs/images/theme-classic.webp" width="164" alt="经典列表中的原声专辑"></a> |
+
+*截图来自 Android 模拟器，使用演示曲库。另可查看[雨声播放页](docs/images/player.webp)。*
 
 ## 开始听吧
 

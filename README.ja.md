@@ -8,15 +8,9 @@
 
 MIMI は Android 向けのオーディオプレーヤーです。立体のレコード棚から今日の一枚を選んで、スマートフォンを横にすれば机の上の小さなプレーヤーに。外は晴れていても、耳もとには雨を降らせられます。
 
-[Android APK をダウンロード](https://github.com/Haoxuanli-Thu/mimi-player-open/releases/latest) · [PC ライブラリの設定（中国語）](desktop/README.md) · [ビルド手順](#ソースからビルド)
+[Android APK をダウンロード](https://github.com/Haoxuanli-Thu/mimi-player-open/releases/latest) · [テーマギャラリー](#テーマギャラリー) · [PC ライブラリの設定（中国語）](desktop/README.md) · [ビルド手順](#ソースからビルド)
 
-![横画面のデスクモード](docs/images/desk.webp)
-
-| 立体レコード棚 | 環境音プレーヤー |
-| --- | --- |
-| <img src="docs/images/shelf.webp" width="280" alt="縦画面の立体レコード棚"> | <img src="docs/images/player.webp" width="280" alt="雨音の再生画面"> |
-
-*画像はサンプルライブラリを表示した Android エミュレーターで撮影しました。*
+![「夏日潮汐」の横画面デスクモード](docs/images/desk.webp)
 
 ## MIMI でできること
 
@@ -24,6 +18,20 @@ MIMI は Android 向けのオーディオプレーヤーです。立体のレコ
 - **自分のライブラリを整える。** フォルダーごとの整理、曲の検索、お気に入り、前回の続きからの再生に対応。PC ライブラリからの再生やダウンロードもできます。
 - **部屋に音を添える。** 雨、窓越しの雨、波、扇風機の音を収録しています。
 - **好きなところをもう一度。** A–B リピート、再生速度の調整、歌詞と字幕、スリープタイマーを備えています。
+
+## テーマギャラリー
+
+同じアルバム『海辺のラジオ』を、違う風景で。画像をクリックすると拡大できます。
+
+| 素紙清音（標準の棚） | 架前一席（棚の前の一席） | 盒中庭院（箱の中の庭） | 回环木轨（木のレール） |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/images/theme-native.webp"><img src="docs/images/theme-native.webp" width="164" alt="標準の立体レコード棚"></a> | <a href="docs/images/theme-table.webp"><img src="docs/images/theme-table.webp" width="164" alt="棚の前の一席"></a> | <a href="docs/images/theme-garden.webp"><img src="docs/images/theme-garden.webp" width="164" alt="箱の中の庭"></a> | <a href="docs/images/theme-rail.webp"><img src="docs/images/theme-rail.webp" width="164" alt="木のレール"></a> |
+
+| 风铃回廊（風鈴の回廊） | 像素深处（ピクセルの奥） | 夏日潮汐（夏の潮） | クラシックリスト |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/images/theme-wind.webp"><img src="docs/images/theme-wind.webp" width="164" alt="風鈴の回廊"></a> | <a href="docs/images/theme-pixel.webp"><img src="docs/images/theme-pixel.webp" width="164" alt="ピクセルの奥"></a> | <a href="docs/images/theme-tide.webp"><img src="docs/images/theme-tide.webp" width="164" alt="夏の潮"></a> | <a href="docs/images/theme-classic.webp"><img src="docs/images/theme-classic.webp" width="164" alt="クラシックリストのアルバム一覧"></a> |
+
+*画像はサンプルライブラリを表示した Android エミュレーターで撮影しました。[雨音の再生画面](docs/images/player.webp)もご覧いただけます。*
 
 ## さっそく聴いてみよう
 
